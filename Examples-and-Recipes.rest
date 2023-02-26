@@ -291,7 +291,7 @@ Generating a Natsort Key
 ------------------------
 
 If you need to sort a list in-place, you cannot use `natsorted() <https://natsort.readthedocs.io/en/stable/api.html#natsort.natsorted>`_; you
-need to pass a key to the :meth:`list.sort` method. The function
+need to pass a key to the `list.sort() <https://docs.python.org/3/library/stdtypes.html#list.sort>`_ method. The function
 `natsort_keygen() <https://natsort.readthedocs.io/en/stable/api.html#natsort.natsort_keygen>`_ is a convenient way to generate these keys for you:
 
 .. code-block:: pycon
