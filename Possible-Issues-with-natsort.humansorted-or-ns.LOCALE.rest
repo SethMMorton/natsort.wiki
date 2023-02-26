@@ -33,8 +33,8 @@ state, but the `locale.strxfrm()`_ function must access this global state to
 work; therefore, if you change locale and use ``ns.LOCALE`` then you should
 discard the old key.
 
-.. note:: If you use `PyICU`_ then you may be able to reuse keys after changing
-          locale.
+**NOTE:** If you use `PyICU`_ then you may be able to reuse keys after
+changing locale.
 
 The `locale`_ Module From the StdLib Has Issues
 -----------------------------------------------
@@ -44,10 +44,8 @@ The `locale`_ Module From the StdLib Has Issues
 `locale`_ library from the Python stdlib. If you do not have `PyICU`_
 installed, please keep the following known problems and issues in mind.
 
-.. note::
-
-    Remember, if you have `PyICU`_ installed you shouldn't need to worry
-    about any of these.
+**NOTE:** Remember, if you have `PyICU`_ installed you shouldn't need to worry
+about any of these.
 
 Explicitly Set the Locale Before Using ``ns.LOCALE``
 ++++++++++++++++++++++++++++++++++++++++++++++++++++
