@@ -348,7 +348,7 @@ challenge of guessing which encoding should be used to decode a bytes
 array to a string, `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ does *not* try to guess and automatically
 convert for you; in fact, the official stance of `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ is to
 not support sorting bytes. Instead, some decoding convenience functions
-have been provided to you (see :ref:`bytes_help`) that allow you to
+have been provided to you (see `Help With Bytes <https://natsort.readthedocs.io/en/stable/api.html#help-with-bytes>`_) that allow you to
 provide a codec for decoding bytes through the ``key`` argument that
 will allow `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ to convert byte arrays to strings for sorting;
 these functions know not to raise an error if the input is not a byte
