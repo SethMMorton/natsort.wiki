@@ -44,8 +44,10 @@ The `locale`_ Module From the StdLib Has Issues
 `locale`_ library from the Python stdlib. If you do not have `PyICU`_
 installed, please keep the following known problems and issues in mind.
 
-.. note:: Remember, if you have `PyICU`_ installed you shouldn't need to worry
-          about any of these.
+.. note::
+
+    Remember, if you have `PyICU`_ installed you shouldn't need to worry
+    about any of these.
 
 Explicitly Set the Locale Before Using ``ns.LOCALE``
 ++++++++++++++++++++++++++++++++++++++++++++++++++++
