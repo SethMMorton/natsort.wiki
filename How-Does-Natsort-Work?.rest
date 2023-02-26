@@ -11,8 +11,8 @@ and some of the thinking that went into those design decisions. I will
 also mention some of the stumbling blocks I ran into because
 `getting sorting right is surprisingly hard`_.
 
-If you are impatient, you can skip to :ref:`tldr1` for the algorithm
-in the simplest case, and :ref:`tldr2`
+If you are impatient, you can skip to `TL;DR 1`_ for the algorithm
+in the simplest case, and `TL;DR 2`_
 to see what extra code is needed to handle special cases.
 
 First, How Does Natural Sorting Work At a High Level?
@@ -272,8 +272,6 @@ used for this step, and otherwise the hybrid method will be used.
         ...         return x
         ...
 
-.. _tldr1:
-
 TL;DR 1 - The Simple "No Special Cases" Algorithm
 +++++++++++++++++++++++++++++++++++++++++++++++++
 
@@ -305,7 +303,7 @@ Special Cases Everywhere!
 
 .. image:: special_cases_everywhere.jpg
 
-If what I described in :ref:`TL;DR 1 <tldr1>` were
+If what I described in `TL;DR 1`_ were
 all that `natsort`_ needed to
 do then there probably wouldn't be much need for a third-party module, right?
 Probably. But it turns out that in real-world data there are a lot of
@@ -562,15 +560,13 @@ presence.
     ...         return x
     ...
 
-Let's check out :ref:`TL;DR 2 <tldr2>` to see how this can be
-incorporated into the simple key function from :ref:`TL;DR 1 <tldr1>`.
-
-.. _tldr2:
+Let's check out `TL;DR 2`_ to see how this can be
+incorporated into the simple key function from `TL;DR 1`_.
 
 TL;DR 2 - Handling Crappy, Real-World Input
 +++++++++++++++++++++++++++++++++++++++++++
 
-Let's see how our elegant key function from :ref:`TL;DR 1 <tldr1>` has
+Let's see how our elegant key function from `TL;DR 1`_ has
 become bastardized in order to support handling mixed real-world data
 and user customizations.
 
@@ -602,10 +598,10 @@ and user customizations.
     ...             coerced_input = (coerce_to_float(s) for s in split_input)
     ...         else:
     ...             coerced_input = (coerce_to_int(s) for s in split_input)
-`    ple(sep_i()n`serter(coerced_input, ''))
+    ...         return tuple(sep_inserter(coerced_input, ''))
     ...
 
-And this doesn't even show handling :class:`bytes` type! Notice that we have
+And this doesn't even show handling `bytes`_ type! Notice that we have
 to do non-obvious things like modify the return form of numbers when ``as_path``
 is given, just to avoid comparing strings and numbers for the case in which a
 user provides input like ``['/home/me', 42]``.
@@ -1128,12 +1124,12 @@ what the rest of the world assumes.
     ``sep_inserter()`` in `util.py`_.
 .. [#f3]
     Handling each of these is straightforward, but coupled with the rapidly
-    fracturing execution paths presented in :ref:`TL;DR 2 <tldr2>` one can
+    fracturing execution paths presented in `TL;DR 2`_ one can
     imagine this will get out of hand quickly. If you take a look at
     `natsort.py`_ and `util.py`_ you can observe that to avoid this I take
     a more functional approach to constructing the `natsort`_ algorithm
     as opposed to the procedural approach illustrated in
-    :ref:`TL;DR 1 <tldr1>` and :ref:`TL;DR 2 <tldr2>`.
+    `TL;DR 1`_ and `TL;DR 2`_.
 
 .. _natsort: https://natsort.readthedocs.io/en/stable/index.html
 .. _ASCII table: https://www.asciitable.com/
@@ -1151,6 +1147,7 @@ what the rest of the world assumes.
 .. _locale.atof(): https://docs.python.org/3/library/locale.html#locale.atof
 .. _locale.atoi(): https://docs.python.org/3/library/locale.html#locale.atoi
 .. _ValueError: https://docs.python.org/3/library/exceptions.html#ValueError
+.. _bytes: https://docs.python.org/3/library/stdtypes.html#bytes
 .. _fastnumbers: https://github.com/SethMMorton/fastnumbers
 .. _as part of my testing: https://github.com/SethMMorton/natsort/blob/master/test_natsort/slow_splitters.py
 .. _this one for coercion: https://stackoverflow.com/questions/736043/checking-if-a-string-can-be-converted-to-float-in-python
@@ -1174,3 +1171,5 @@ what the rest of the world assumes.
 .. _testing strategy: https://docs.pytest.org/en/latest/
 .. _check out some official Unicode documentation: https://unicode.org/reports/tr15/
 .. _Check out this issue for a real-world example: https://github.com/SethMMorton/natsort/issues/140
+.. _TL;DR 1: https://github.com/SethMMorton/natsort/wiki/How-Does-Natsort-Work%3F#tl-dr-1-the-simple-no-special-cases-algorithm
+.. _TL;DR 2: https://github.com/SethMMorton/natsort/wiki/How-Does-Natsort-Work%3F#tl-dr-2-handling-crappy-real-world-input
