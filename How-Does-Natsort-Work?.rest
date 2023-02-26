@@ -1,13 +1,12 @@
-
 .. contents::
     :local:
 
-`natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ works by breaking strings into smaller sub-components (numbers
+`natsort`_ works by breaking strings into smaller sub-components (numbers
 or everything else), and returning these components in a tuple. Sorting
 tuples in Python is well-defined, and this fact is used to sort the input
 strings properly. But how does one break a string into sub-components?
 And what does one do to those components once they are split? Below I
-will explain the algorithm that was chosen for the `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ module,
+will explain the algorithm that was chosen for the `natsort`_ module,
 and some of the thinking that went into those design decisions. I will
 also mention some of the stumbling blocks I ran into because
 `getting sorting right is surprisingly hard`_.
@@ -44,7 +43,7 @@ a value is less than another it is placed first, so in our above example
 
 The best way to handle this is to break the string into sub-components
 of numbers and non-numbers, and then convert the numeric parts into
-:func:`float` or :func:`int` types. This will force Python to
+`float()`_ or `int()`_ types. This will force Python to
 actually understand the context of what it is sorting and then "do the
 right thing." Luckily, it handles sorting lists of strings right
 out-of-the-box, so the only hard part is actually making this string-to-list
@@ -73,7 +72,7 @@ When Python compares the two, it roughly follows the below logic:
 Clearly, seven is less than eleven, so our comparison is as we expect, and we
 would get the sorting order we wanted.
 
-At its heart, `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ is simply a tool to break strings into tuples,
+At its heart, `natsort`_ is simply a tool to break strings into tuples,
 turning numbers in strings (i.e. ``'79'``) into *ints* and *floats* as it does this.
 
 Natsort's Approach
@@ -98,12 +97,12 @@ based on a pattern is pretty straightforward.
 
 Clear (assuming you can read regular expressions) and concise.
 
-The reason I began developing `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ in the first place was because I
+The reason I began developing `natsort`_ in the first place was because I
 needed to handle the natural sorting of strings containing *real numbers*, not
 just unsigned integers as the above example contains. By real numbers, I mean
-those like ``-45.4920E-23``. `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ can handle just about any number
+those like ``-45.4920E-23``. `natsort`_ can handle just about any number
 definition; to that end, here are all the regular expressions used in
-`natsort <https://natsort.readthedocs.io/en/stable/index.html>`_:
+`natsort`_:
 
 .. code-block:: pycon
 
@@ -123,11 +122,9 @@ into ``['ba', 'nan', 'a']``, Let's see an example:
     >>> re.split(signed_float, 'The mass of 3 electrons is 2.732815068E-30 kg')
     ['The mass of ', '3', ' electrons is ', '2.732815068E-30', ' kg']
 
-.. note::
-
-    It is a bit of a lie to say the above are the complete regular expressions. In the
-    actual code there is also handling for non-ASCII unicode characters (such as ⑦),
-    but I will ignore that aspect of `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ in this discussion.
+**NOTE:** It is a bit of a lie to say the above are the complete regular expressions.
+In the actual code there is also handling for non-ASCII unicode characters (such as ⑦),
+but I will ignore that aspect of `natsort`_ in this discussion.
 
 Now, when the user wants to change the definition of a number, it is as easy as
 changing the pattern supplied to the regular expression engine.
@@ -141,7 +138,7 @@ youth I assumed that since my use case was real numbers, everyone else would
 be happier sorting by real numbers; so, I made the default definition of a
 number a *signed float with exponent*. `This astonished`_ `a lot`_ `of people`_
 (`and some people aren't very nice when they are astonished`_).
-Starting with `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ version 4.0.0 the default number definition was
+Starting with `natsort`_ version 4.0.0 the default number definition was
 changed to an *unsigned integer* which satisfies the "least astonishment"
 principle, and I have not heard a complaint since.
 
@@ -196,16 +193,16 @@ even though the regular expression method is slower for both input types, it is
 always at least twice as fast as the worst case for the ``try: except``.
 
 Why do I care? Shouldn't I just pick a method and not worry about it? Probably.
-However, I am very conscious about the performance of `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_, and want
-it to be a true drop-in replacement for :func:`sorted` without having to incur
-a performance penalty. For the purposes of `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_, there is no clear
+However, I am very conscious about the performance of `natsort`_, and want
+it to be a true drop-in replacement for `sorted()`_ without having to incur
+a performance penalty. For the purposes of `natsort`_, there is no clear
 winner between the two algorithms - the data being passed to this function will
 likely be a mix of numeric and non-numeric string content. Do I use the
 ``try: except`` method and hope the speed gains on numbers will offset the
 non-number performance, or do I use regular expressions and take the more
 stable performance?
 
-It turns out that within the context of `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_, some assumptions can be
+It turns out that within the context of `natsort`_, some assumptions can be
 made that make a hybrid approach attractive. Because all strings are pre-split
 into numeric and non-numeric content *before* being passed to this coercion
 function, the assumption can be made that *if a string begins with a digit or a
@@ -234,7 +231,7 @@ So how does this perform compared to the standard coercion methods?
     10000 loops, best of 3: 26.4 µs per loop
 
 The hybrid method eliminates most of the time wasted on numbers checking
-that it is in fact a number before passing to :func:`int`, and eliminates
+that it is in fact a number before passing to `int()`_, and eliminates
 the time wasted in the exception stack for input that is not a number.
 
 That's as fast as we can get, right? In pure Python, probably. At least, it's
@@ -251,11 +248,11 @@ called :func:`fast_int`. How does it fair? Pretty well.
     In [9]: %timeit [fast_int(x) for x in not_numbers]
     10000 loops, best of 3: 30 µs per loop
 
-During development of `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_, I wanted to ensure that using it did not
+During development of `natsort`_, I wanted to ensure that using it did not
 get in the way of a user's program by introducing a performance penalty to
 their code. To that end, I do not feel like my adventures down the rabbit hole
 of optimization of coercion functions was a waste; I can confidently look users
-in the eye and say I considered every option in ensuring `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ is as
+in the eye and say I considered every option in ensuring `natsort`_ is as
 efficient as possible. This is why if `fastnumbers`_ is installed it will be
 used for this step, and otherwise the hybrid method will be used.
 
@@ -280,7 +277,7 @@ used for this step, and otherwise the hybrid method will be used.
 TL;DR 1 - The Simple "No Special Cases" Algorithm
 +++++++++++++++++++++++++++++++++++++++++++++++++
 
-At this point, our `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ algorithm is essentially the following:
+At this point, our `natsort`_ algorithm is essentially the following:
 
 .. code-block:: pycon
 
@@ -309,11 +306,11 @@ Special Cases Everywhere!
 .. image:: special_cases_everywhere.jpg
 
 If what I described in :ref:`TL;DR 1 <tldr1>` were
-all that `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ needed to
+all that `natsort`_ needed to
 do then there probably wouldn't be much need for a third-party module, right?
 Probably. But it turns out that in real-world data there are a lot of
 special cases that need to be handled, and in true `80%/20%`_ fashion, the
-majority of the code in `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ is devoted to handling special cases
+majority of the code in `natsort`_ is devoted to handling special cases
 like those described below.
 
 Sorting Filesystem Paths
@@ -322,7 +319,7 @@ Sorting Filesystem Paths
 `The first major special case I encountered was sorting filesystem paths`_
 (if you go to the link, you will see I didn't handle it well for a year...
 this was before I fully realized how much functionality I could really add
-to `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_). Let's apply the :func:`natsort_key` from above to some
+to `natsort`_). Let's apply the ``natsort_key`` from above to some
 filesystem paths that you might see being auto-generated from your operating
 system:
 
@@ -390,7 +387,7 @@ filename component as well. We can solve that nicely and quickly with
 This works because in addition to breaking the input by path separators,
 the final filename component is separated from its extensions as well.
 *Then*, each of these separated components is sent to the
-`natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ algorithm, so the result is a tuple of tuples. Once that
+`natsort`_ algorithm, so the result is a tuple of tuples. Once that
 is done, we can see how comparisons can be done in the expected manner.
 
 .. code-block:: pycon
@@ -409,7 +406,7 @@ is done, we can see how comparisons can be done in the expected manner.
 .. note::
 
     The actual :meth:`decompose_path_into_components`-equivalent function in
-    `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ actually has a few more heuristics than shown here so that
+    `natsort`_ actually has a few more heuristics than shown here so that
     it is not over-zealous in what it defines as a path suffix, but this has
     been omitted in this how-to for clarity.
 
@@ -483,14 +480,14 @@ Let's take a look at how this works out.
 
 .. code-block:: pycon
 
-    >>> from natsort.utils import sep_inserter
-    >>> list(sep_inserter(iter(['apples']), ''))
+    >>> `from ort `sep()_`inserter
+()i`st(sep_inserter(iter(['apples']), ''))
     ['apples']
-    >>>
-    >>> list(sep_inserter(iter([12, ' apples']), ''))
+    `>>>
+ist(sep_i()n`serter(iter([12, ' apples']), ''))
     ['', 12, ' apples']
-    >>>
-    >>> list(sep_inserter(iter(['version', 5, -3]), ''))
+    `>>>
+ist(sep_i()n`serter(iter(['version', 5, -3]), ''))
     ['version', 5, '', -3]
     >>>
     >>> from natsort import natsort_keygen, ns
@@ -547,7 +544,7 @@ two separate yet individually sorted sequences - the one *before* the **NaN**,
 and the one *after*. This is because the ``<`` operation that is used
 to sort always returns :const:`False` with **NaN**.
 
-Because `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ aims to sort sequences in a way that does not surprise
+Because `natsort`_ aims to sort sequences in a way that does not surprise
 the user, keeping this behavior is not acceptable (I don't require my users
 to know how **NaN** will behave in a sorting algorithm). The simplest way to
 satisfy the "least astonishment" principle is to substitute **NaN** with
@@ -605,7 +602,7 @@ and user customizations.
     ...             coerced_input = (coerce_to_float(s) for s in split_input)
     ...         else:
     ...             coerced_input = (coerce_to_int(s) for s in split_input)
-    ...         return tuple(sep_inserter(coerced_input, ''))
+`    ple(sep_i()n`serter(coerced_input, ''))
     ...
 
 And this doesn't even show handling :class:`bytes` type! Notice that we have
@@ -634,12 +631,12 @@ Here Be Dragons: Adding Locale Support
     :local:
 
 Probably the most challenging special case I had to handle was getting
-`natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ to handle sorting the non-numerical parts of input
+`natsort`_ to handle sorting the non-numerical parts of input
 correctly, and also allowing it to sort the numerical bits in different
 locales. This was in no way what I originally set out to do with this
 library, so I was
 `caught a bit off guard when the request was initially made`_.
-I discovered the :mod:`locale` library, and assumed that if it's part of
+I discovered the `locale`_ library, and assumed that if it's part of
 Python's StdLib there can't be too many dragons, right?
 
 .. admonition:: INCOMPLETE LIST OF DRAGONS
@@ -659,25 +656,25 @@ Python's StdLib there can't be too many dragons, right?
 
 These can be summed up as follows:
 
-#. :mod:`locale` is a thin wrapper over your operating system's *locale*
+#. `locale`_ is a thin wrapper over your operating system's *locale*
    library, so if *that* is broken (like it is on BSD and OSX) then
-   :mod:`locale` is broken in Python.
+   `locale`_ is broken in Python.
 #. Because of a bug in legacy Python (i.e. Python 2), there was no uniform
-   way to use the :mod:`locale` sorting functionality between legacy Python
+   way to use the `locale`_ sorting functionality between legacy Python
    and Python (luckily this is no longer an issue now that Python 2 is EOL).
 #. People have differing opinions of how capitalization should affect word
    order.
 #. There is no built-in way to handle locale-dependent thousands separators
    and decimal points *robustly*.
 #. Proper handling of Unicode is complicated.
-#. Proper handling of :mod:`locale` is complicated.
+#. Proper handling of `locale`_ is complicated.
 
-Easily over half of the code in `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ is in some way dealing with some
-aspect of :mod:`locale` or basic case handling. It would have been impossible
+Easily over half of the code in `natsort`_ is in some way dealing with some
+aspect of `locale`_ or basic case handling. It would have been impossible
 to get right without a `really good`_ `testing strategy`_.
 
 Don't expect any more TL;DR's... if you want to see how all this is fully
-incorporated into the `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ algorithm then please take a look
+incorporated into the `natsort`_ algorithm then please take a look
 `at the code`_.  However, I will hint at how specific steps are taken in
 each section.
 
@@ -686,8 +683,8 @@ Let's see how we can handle some of the dragons, one-by-one.
 Basic Case Control Support
 ++++++++++++++++++++++++++
 
-Without even thinking about the mess that is adding :mod:`locale` support,
-`natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ can introduce support for controlling how case is interpreted.
+Without even thinking about the mess that is adding `locale`_ support,
+`natsort`_ can introduce support for controlling how case is interpreted.
 
 First, let's take a look at how it is sorted by default (due to
 where characters lie on the `ASCII table`_).
@@ -746,7 +743,7 @@ placed adjacent to each other because their transformations both begin
 with ``'a'``, and then the second character can be used to order them
 appropriately with respect to each other.
 
-There's a problem with this, though. Within the context of `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_
+There's a problem with this, though. Within the context of `natsort`_
 we are trying to correctly sort numbers and those should be left alone.
 
 .. code-block:: pycon
@@ -759,10 +756,10 @@ we are trying to correctly sort numbers and those should be left alone.
     >>> groupletters('Apple4E10')
     'aAppppllee44eE1100'
 
-We messed up the numbers! Looks like :func:`groupletters` needs to be applied
+We messed up the numbers! Looks like ``groupletters()`` needs to be applied
 *after* the strings are broken into their components. I'm not going to show
 how this is done here, but basically it requires applying the function in
-the ``else:`` block of :func:`coerce_to_int`/:func:`coerce_to_float`.
+the ``else:`` block of ``coerce_to_int()`` / ``coerce_to_float()``.
 
 .. code-block:: pycon
 
@@ -803,14 +800,14 @@ Alas, since characters are compared based on the numerical value of their
 representation, sorting Unicode often gives unexpected results (like seeing
 'é' come both *before* and *after* 'z').
 
-The original approach that `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ took with respect to non-ASCII
+The original approach that `natsort`_ took with respect to non-ASCII
 Unicode characters was to say "just use
-the :mod:`locale` or :mod:`PyICU` library" and then cross it's fingers
+the `locale`_ or :mod:`PyICU` library" and then cross it's fingers
 and hope those libraries take care of it. As you will find in the following
 sections, that comes with its own baggage, and turned out to not always work
 anyway (see https://stackoverflow.com/q/45734562/1399279). A more robust
 approach is to handle the Unicode out-of-the-box without invoking a
-heavy-handed library like :mod:`locale` or :mod:`PyICU`.
+heavy-handed library like `locale`_ or :mod:`PyICU`.
 To do this, we must use *normalization*.
 
 To fully understand Unicode normalization,
@@ -852,23 +849,23 @@ incoming Unicode data to the decompressed form ('NFD') and *then* sorting.
     >>> sorted(c)  # doctest: +SKIP
     ['a', 'e', 'é', 'é', 'f', 'z']
 
-Huzzah! Sane sorting without having to resort to :mod:`locale`!
+Huzzah! Sane sorting without having to resort to :moocale`+_
 
 Using Locale to Compare Strings
 +++++++++++++++++++++++++++++++
 
-The :mod:`locale` module is actually pretty cool, and provides lowly
+The `locale`_ module is actually pretty cool, and provides lowly
 spare-time programmers like myself a way to handle the daunting task
 of proper locale-dependent support of their libraries and utilities.
 Having said that, it can be a bit of a bear to get right,
 `although they do point out in the documentation that it will be painful to use`_.
 Aside from the caveats spelled out in that link, it turns out that just
-comparing strings with :mod:`locale` in a cross-platform and
+comparing strings with `locale`_ in a cross-platform and
 cross-python-version manner is not as straightforward as one might hope.
 
-First, how to use :mod:`locale` to compare strings? It's actually
-pretty straightforward. Simply run the input through the :mod:`locale`
-transformation function :func:`locale.strxfrm`.
+First, how to use `locale`_ to compare strings? It's actually
+pretty straightforward. Simply run the input through the `locale`_
+transformation function `locale.strxfrm`_.
 
 .. code-block:: pycon
 
@@ -889,10 +886,10 @@ transformation function :func:`locale.strxfrm`.
 
 It turns out that locale-aware sorting groups numbers in the same
 way as turning on *GROUPLETTERS* and *LOWERCASEFIRST*.
-The trick is that you have to apply :func:`locale.strxfrm` only to non-numeric
+The trick is that you have to apply `locale.strxfrm`_ only to non-numeric
 characters; otherwise, numbers won't be parsed properly. Therefore, it must
-be applied as part of the :func:`coerce_to_int`/:func:`coerce_to_float`
-functions in a manner similar to :func:`groupletters`.
+be applied as part of the ``coerce_to_int()`` / ``coerce_to_float()``
+functions in a manner similar to ``groupletters()``.
 
 Unicode Support With Local
 ++++++++++++++++++++++++++
@@ -955,16 +952,16 @@ Two out of three locales sort the same data in the same order no matter how the 
 input was normalized, but Czech seems to care how the input is formatted!
 
 So, everthing mentioned in `Basic Unicode Support`_ is conditional on whether
-or not the user wants to use the :mod:`locale` library or not. If not, then
+or not the user wants to use the `locale`_ library or not. If not, then
 "NFD" normalization is used. If they do, "NFC" normalization is used.
 
 Handling Broken Locale On OSX
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-But what if the underlying *locale* implementation that :mod:`locale`
+But what if the underlying *locale* implementation that `locale`_
 relies upon is simply broken? It turns out that the *locale* library on
 OSX (and other BSD systems) is broken (and for some reason has never been
-fixed?), and so :mod:`locale` does not work as expected.
+fixed?), and so `locale`_ does not work as expected.
 
 How do I define doesn't work as expected?
 
@@ -977,7 +974,7 @@ How do I define doesn't work as expected?
     >>> sorted(a, key=locale.strxfrm) if is_osx else sorted(a)
     ['Apple', 'Banana', 'apple', 'banana']
 
-IT'S SORTING AS IF :func:`locale.stfxfrm` WAS NEVER USED!! (and it's worse
+IT'S SORTING AS IF `locale.stfxfrm()`_ WAS NEVER USED!! (and it's worse
 once non-ASCII characters get thrown into the mix.) I'm really not
 sure why this is considered OK for the OSX/BSD maintainers to not fix,
 but it's more than frustrating for poor developers who have been dragged
@@ -985,7 +982,7 @@ into the *locale* game kicking and screaming. *<deep breath>*.
 
 So, how to deal with this situation? There are two ways to do so.
 
-#.  Detect if :mod:`locale` is sorting incorrectly (i.e. ``dumb``) by seeing
+#.  Detect if `locale`_ is sorting incorrectly (i.e. ``dumb``) by seeing
     if ``'A'`` is sorted before ``'a'`` (incorrect) or not.
 
     .. code-block:: pycon
@@ -1001,8 +998,8 @@ So, how to deal with this situation? There are two ways to do so.
 #.  Use an alternate library if installed. `ICU <http://site.icu-project.org/>`_
     is a great and powerful library that has a pretty decent Python port
     called (you guessed it) `PyICU <https://pypi.org/project/PyICU/>`_.
-    If a user has this library installed on their computer, `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_
-    chooses to use that instead of :mod:`locale`. With a little bit of
+    If a user has this library installed on their computer, `natsort`_
+    chooses to use that instead of :moocale`+_ With a little bit of
     planning, one can write a set of wrapper functions that call
     the correct library under the hood such that the business logic never
     has to know what library is being used (see `natsort.compat.locale.py`_).
@@ -1022,8 +1019,8 @@ requested but had decided to push off until a rainy day. One day it finally
 rained, and I decided to tackle the problem.
 
 So what is the problem? Consider the number ``1,234,567`` (assuming the
-``','`` is the thousands separator). Try to run that through :func:`int`
-and you will get a :exc:`ValueError`. To handle this properly the thousands
+``','`` is the thousands separator). Try to run that through `int()`_
+and you will get a `ValueError`_. To handle this properly the thousands
 separators must be removed.
 
 .. code-block:: pycon
@@ -1041,11 +1038,11 @@ the ``','`` is the decimal separator (like for the German locale *de_DE*)?
     >>> float('1.234.567,89'.replace('.', '').replace(',', '.'))
     1234567.89
 
-This is pretty much what :func:`locale.atoi` and :func:`locale.atof` do
-under the hood. So what's the problem? Why doesn't `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ just
+This is pretty much what `locale.atoi`_ and `locale.atof`_ do
+under the hood. So what's the problem? Why doesn't `natsort`_ just
 use this method under its hood?
 Well, let's take a look at what would happen if we send some possible
-`natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ input through our the above function:
+`natsort`_ input through our the above function:
 
 .. code-block:: pycon
 
@@ -1056,7 +1053,7 @@ Well, let's take a look at what would happen if we send some possible
 
 Any character matching the thousands separator was dropped, and anything
 matching the decimal separator was changed to ``'.'``! If these characters
-were critical to how your data was ordered, this would break `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_.
+were critical to how your data was ordered, this would break `natsort`_.
 
 The first solution one might consider would be to first decompose the
 input into sub-components (like we did for the *GROUPLETTERS* method
@@ -1101,15 +1098,15 @@ Beware, these regular expressions will make your eyes bleed.
     >>> re.sub(switch_decimal, '.', 'Sir, €1234,50 please.', flags=re.X)
     'Sir, €1234.50 please.'
     >>>
-    >>> natsort_key('Sir, €1234.50 please.', as_float=True)
+    >>> natsort_key('Sir, €1234.50 please.', alg=ns.FLOAT)
     ('Sir, €', 1234.5, ' please.')
 
 Final Thoughts
 --------------
 
-My hope is that users of `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ never have to think about or worry
+My hope is that users of `natsort`_ never have to think about or worry
 about all the bookkeeping or any of the details described above, and that using
-`natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ seems to magically "just work". For those of you who
+`natsort`_ seems to magically "just work". For those of you who
 took the time to read this engineering description, I hope it has enlightened
 you to some of the issues that can be encountered when code is released
 into the wild and has to accept "real-world data", or to what happens
@@ -1128,16 +1125,17 @@ what the rest of the world assumes.
 .. [#f2]
     I'm not going to show how this is implemented in this document,
     but if you are interested you can look at the code to
-    :func:`sep_inserter` in `util.py`_.
+    ``sep_inserter()`` in `util.py`_.
 .. [#f3]
     Handling each of these is straightforward, but coupled with the rapidly
     fracturing execution paths presented in :ref:`TL;DR 2 <tldr2>` one can
     imagine this will get out of hand quickly. If you take a look at
     `natsort.py`_ and `util.py`_ you can observe that to avoid this I take
-    a more functional approach to constructing the `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ algorithm
+    a more functional approach to constructing the `natsort`_ algorithm
     as opposed to the procedural approach illustrated in
     :ref:`TL;DR 1 <tldr1>` and :ref:`TL;DR 2 <tldr2>`.
 
+.. _natsort: https://natsort.readthedocs.io/en/stable/index.html
 .. _ASCII table: https://www.asciitable.com/
 .. _getting sorting right is surprisingly hard: http://www.compciv.org/guides/python/fundamentals/sorting-collections-with-sorted/
 .. _This astonished: https://github.com/SethMMorton/natsort/issues/19
@@ -1145,6 +1143,14 @@ what the rest of the world assumes.
 .. _of people: https://stackoverflow.com/questions/24045348/sort-set-of-numbers-in-the-form-xx-yy-in-python
 .. _and some people aren't very nice when they are astonished:
     https://github.com/xolox/python-naturalsort/blob/ed3e6b6ffaca3bdea3b76e08acbb8bd2a5fee463/README.rst#why-another-natsort-module
+.. _sorted(): https://docs.python.org/3/library/functions.html#sorted
+.. _int(): https://docs.python.org/3/library/functions.html#int
+.. _float(): https://docs.python.org/3/library/functions.html#float
+.. _locale: https://docs.python.org/3/library/locale.html
+.. _locale.strxfrm(): https://docs.python.org/3/library/locale.html#locale.strxfrm
+.. _locale.atof(): https://docs.python.org/3/library/locale.html#locale.atof
+.. _locale.atoi(): https://docs.python.org/3/library/locale.html#locale.atoi
+.. _ValueError: https://docs.python.org/3/library/exceptions.html#ValueError
 .. _fastnumbers: https://github.com/SethMMorton/fastnumbers
 .. _as part of my testing: https://github.com/SethMMorton/natsort/blob/master/test_natsort/slow_splitters.py
 .. _this one for coercion: https://stackoverflow.com/questions/736043/checking-if-a-string-can-be-converted-to-float-in-python
