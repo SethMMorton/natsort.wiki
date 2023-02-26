@@ -301,7 +301,7 @@ Special Cases Everywhere!
 .. contents::
     :local:
 
-.. image:: special_cases_everywhere.jpg
+.. image:: https://github.com/SethMMorton/natsort/blob/master/docs/special_cases_everywhere.jpg
 
 If what I described in `TL;DR 1`_ were
 all that `natsort`_ needed to
