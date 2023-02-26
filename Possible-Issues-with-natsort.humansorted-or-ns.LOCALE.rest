@@ -1,51 +1,54 @@
+.. contents::
+    :local:
+
 Being Locale-Aware Means Both Numbers and Non-Numbers
 -----------------------------------------------------
 
-In addition to modifying how characters are sorted, `ns.LOCALE <https://natsort.readthedocs.io/en/stable/api.html#the-ns-enum>`_ will take
+In addition to modifying how characters are sorted, ``ns.LOCALE`` will take
 into account locale-dependent thousands separators (and locale-dependent
-decimal separators if `ns.FLOAT <https://natsort.readthedocs.io/en/stable/api.html#the-ns-enum>`_ is enabled). This means that if you are in a
+decimal separators if ``ns.FLOAT`` is enabled). This means that if you are in a
 locale that uses commas as the thousands separator, a number like
 ``123,456`` will be interpreted as ``123456``.  If this is not what you want,
-you may consider using `ns.LOCALEALPHA <https://natsort.readthedocs.io/en/stable/api.html#the-ns-enum>`_ which will only enable locale-aware
-sorting for non-numbers (similarly, `ns.LOCALENUM <https://natsort.readthedocs.io/en/stable/api.html#the-ns-enum>`_ enables locale-aware
+you may consider using ``ns.LOCALEALPHA`` which will only enable locale-aware
+sorting for non-numbers (similarly, ``ns.LOCALENUM`` enables locale-aware
 sorting only for numbers).
 
-Regenerate Key With `natsort_keygen() <https://natsort.readthedocs.io/en/stable/api.html#natsort.natsort_keygen>`_ After Changing Locale
-----------------------------------------------------------------------------------------------------------------------------------------
+Regenerate Key With `natsort_keygen()`_ After Changing Locale
+-------------------------------------------------------------
 
-When `natsort_keygen() <https://natsort.readthedocs.io/en/stable/api.html#natsort.natsort_keygen>`_ is called it returns a key function that
+When `natsort_keygen()`_ is called it returns a key function that
 hard-codes the provided settings. This means that the key returned when
-`ns.LOCALE <https://natsort.readthedocs.io/en/stable/api.html#the-ns-enum>`_ is used contains the settings specified by the locale
+``ns.LOCALE`` is used contains the settings specified by the locale
 *loaded at the time the key is generated*. If you change the locale,
 you should regenerate the key to account for the new locale.
 
-Corollary: Do Not Reuse `natsort_keygen() <https://natsort.readthedocs.io/en/stable/api.html#natsort.natsort_keygen>`_ After Changing Locale
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Corollary: Do Not Reuse `natsort_keygen()`_ After Changing Locale
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 If you change locale, the old function will not work as expected.
-The `locale <https://docs.python.org/3/library/locale.html>`_ library works with a global state. When
-`natsort_keygen() <https://natsort.readthedocs.io/en/stable/api.html#natsort.natsort_keygen>`_ is called it does the best job that it can to
+The `locale`_ library works with a global state. When
+`natsort_keygen()`_ is called it does the best job that it can to
 make the returned function as static as possible and independent of the global
-state, but the `locale.strxfrm() <https://docs.python.org/3/library/locale.html#locale.strxfrm>`_ function must access this global state to
-work; therefore, if you change locale and use `ns.LOCALE <https://natsort.readthedocs.io/en/stable/api.html#the-ns-enum>`_ then you should
+state, but the `locale.strxfrm()`_ function must access this global state to
+work; therefore, if you change locale and use ``ns.LOCALE`` then you should
 discard the old key.
 
 .. note:: If you use `PyICU`_ then you may be able to reuse keys after changing
           locale.
 
-The `locale <https://docs.python.org/3/library/locale.html>`_ Module From the StdLib Has Issues
------------------------------------------------------------------------------------------------
+The `locale`_ Module From the StdLib Has Issues
+-----------------------------------------------
 
-`natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ will use `PyICU`_ for `humansorted() <https://natsort.readthedocs.io/en/stable/api.html#natsort.humansorted>`_ or
-`ns.LOCALE <https://natsort.readthedocs.io/en/stable/api.html#the-ns-enum>`_ if it is installed. If not, it will fall back on the
-`locale <https://docs.python.org/3/library/locale.html>`_ library from the Python stdlib. If you do not have `PyICU`_
+`natsort`_ will use `PyICU`_ for `humansorted()`_ or
+``ns.LOCALE`` if it is installed. If not, it will fall back on the
+`locale`_ library from the Python stdlib. If you do not have `PyICU`_
 installed, please keep the following known problems and issues in mind.
 
 .. note:: Remember, if you have `PyICU`_ installed you shouldn't need to worry
           about any of these.
 
-Explicitly Set the Locale Before Using `ns.LOCALE <https://natsort.readthedocs.io/en/stable/api.html#the-ns-enum>`_
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Explicitly Set the Locale Before Using ``ns.LOCALE``
+++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 I have found that unless you explicitly set a locale, the sorted order may not
 be what you expect. Setting this is straightforward
@@ -58,10 +61,8 @@ locale):
     >>> locale.setlocale(locale.LC_ALL, 'en_US.UTF-8')
     'en_US.UTF-8'
 
-.. _bug_note:
-
-The `locale <https://docs.python.org/3/library/locale.html>`_ Module Is Broken on Mac OS X
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+The `locale`_ Module Is Broken on Mac OS X
+++++++++++++++++++++++++++++++++++++++++++
 
 It's not Python's fault, but the OS... the locale library for BSD-based systems
 (of which Mac OS X is one) is broken. See the following links:
@@ -75,8 +76,8 @@ It's not Python's fault, but the OS... the locale library for BSD-based systems
 Of course, installing `PyICU`_ fixes this, but if you don't want to or cannot
 install this there is some hope.
 
-    1. As of `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ version 4.0.0, `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ is configured
-       to compensate for a broken `locale <https://docs.python.org/3/library/locale.html>`_ library. When sorting non-numbers
+    1. As of `natsort`_ version 4.0.0, `natsort`_ is configured
+       to compensate for a broken `locale`_ library. When sorting non-numbers
        it will handle case as you expect, but it will still not be able to
        comprehend non-ASCII characters properly. Additionally, it has
        a built-in lookup table of thousands separators that are incorrect
@@ -86,4 +87,9 @@ install this there is some hope.
        ``"*.UTF-8"`` locale. I have found that these have fewer issues than
        ``"UTF-8"``, but your mileage may vary.
 
+.. _natsort: https://natsort.readthedocs.io/en/stable/index.html
+.. _natsort_keygen(): https://natsort.readthedocs.io/en/stable/api.html#natsort.natsort_keygen
+.. _humansorted(): https://natsort.readthedocs.io/en/stable/api.html#natsort.humansorted
 .. _PyICU: https://pypi.org/project/PyICU
+.. _locale: https://docs.python.org/3/library/locale.html
+.. _locale.strxfrm: https://docs.python.org/3/library/locale.html#locale.strxfrm
