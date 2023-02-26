@@ -101,9 +101,7 @@ you may need to use the ``ns.PATH`` option:
 Locale-Aware Sorting (Human Sorting)
 ------------------------------------
 
-.. note::
-    Please read :ref:`locale_issues` before using ``ns.LOCALE``, `humansorted() <https://natsort.readthedocs.io/en/stable/api.html#natsort.humansorted>`_,
-    or `index_humansorted() <https://natsort.readthedocs.io/en/stable/api.html#natsort.index_humansorted>`_.
+**NOTE:** Please read `Possible Issues with natsort.humansorted or ns.LOCALE <https://github.com/SethMMorton/natsort/wiki/Possible-Issues-with-natsort.humansorted-or-ns.LOCALE>`_ before using ``ns.LOCALE``, `humansorted() <https://natsort.readthedocs.io/en/stable/api.html#natsort.humansorted>`_, or `index_humansorted() <https://natsort.readthedocs.io/en/stable/api.html#natsort.index_humansorted>`_.
 
 You can instruct `natsort <https://natsort.readthedocs.io/en/stable/index.html>`_ to use locale-aware sorting with the
 ``ns.LOCALE`` option. In addition to making this understand non-ASCII
@@ -125,7 +123,7 @@ the `humansorted() <https://natsort.readthedocs.io/en/stable/api.html#natsort.hu
 
 You may find that if you do not explicitly set the locale your results may not
 be as you expect... I have found that it depends on the system you are on.
-If you use `PyICU <https://pypi.org/project/PyICU>`_ (see below) then
+If you use `PyICU <https://pypi.org/project/PyICU>`_ then
 you should not need to do this.
 
 .. _case_sort:
