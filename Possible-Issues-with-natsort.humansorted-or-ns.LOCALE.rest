@@ -92,4 +92,4 @@ install this there is some hope.
 .. _humansorted(): https://natsort.readthedocs.io/en/stable/api.html#natsort.humansorted
 .. _PyICU: https://pypi.org/project/PyICU
 .. _locale: https://docs.python.org/3/library/locale.html
-.. _locale.strxfrm: https://docs.python.org/3/library/locale.html#locale.strxfrm
+.. _locale.strxfrm(): https://docs.python.org/3/library/locale.html#locale.strxfrm
