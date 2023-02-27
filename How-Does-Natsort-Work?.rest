@@ -173,19 +173,19 @@ Here are some timing results run on my machine:
     In [1]: not_numbers = ['banana' + x for x in numbers]
 
     In [2]: %timeit [coerce_try_except(x) for x in numbers]
-    10000 loops, best of 3: 51.1 µs per loop
+    15.4 µs ± 435 ns per loop (mean ± std. dev. of 7 runs, 100000 loops each)
 
     In [3]: %timeit [coerce_try_except(x) for x in not_numbers]
-    1000 loops, best of 3: 289 µs per loop
+    85.9 µs ± 1.97 µs per loop (mean ± std. dev. of 7 runs, 10000 loops each)
 
     In [4]: %timeit [coerce_regex(x) for x in not_numbers]
-    10000 loops, best of 3: 67.6 µs per loop
+    25.9 µs ± 206 ns per loop (mean ± std. dev. of 7 runs, 10000 loops each)
 
     In [5]: %timeit [coerce_regex(x) for x in numbers]
-    10000 loops, best of 3: 123 µs per loop
+    39.6 µs ± 527 ns per loop (mean ± std. dev. of 7 runs, 10000 loops each)
 
 What can we learn from this? The ``try: except`` method (arguably the most
-"pythonic" of the solutions) is best for numeric input, but performs over 5X
+"pythonic" of the solutions) is best for numeric input, but performs over 4X
 slower for non-numeric input. Conversely, the regular expression method, though
 slower than ``try: except`` for both input types, is more efficient for
 non-numeric input than for input that can be converted to an ``int``. Further,
@@ -225,10 +225,10 @@ So how does this perform compared to the standard coercion methods?
 .. code-block:: pycon
 
     In [6]: %timeit [coerce_to_int(x) for x in numbers]
-    10000 loops, best of 3: 71.6 µs per loop
+    19.7 µs ± 226 ns per loop (mean ± std. dev. of 7 runs, 100000 loops each)
 
     In [7]: %timeit [coerce_to_int(x) for x in not_numbers]
-    10000 loops, best of 3: 26.4 µs per loop
+    10.2 µs ± 87.7 ns per loop (mean ± std. dev. of 7 runs, 100000 loops each)
 
 The hybrid method eliminates most of the time wasted on numbers checking
 that it is in fact a number before passing to `int()`_, and eliminates
@@ -238,15 +238,16 @@ That's as fast as we can get, right? In pure Python, probably. At least, it's
 close. But because I am crazy and a glutton for punishment, I decided to see
 if I could get any faster writing a C extension. It's called
 `fastnumbers`_ and contains a C implementation of the above coercion functions
-called :func:`fast_int`. How does it fair? Pretty well.
+called :func:`try_int` that can iterate over the entire list in C code.
+How does it fair? Pretty well.
 
 .. code-block:: pycon
 
-    In [8]: %timeit [fast_int(x) for x in numbers]
-    10000 loops, best of 3: 30.9 µs per loop
+    In [8]: %timeit try_int(numbers, map=list)
+    7.07 µs ± 76 ns per loop (mean ± std. dev. of 7 runs, 100000 loops each)
 
-    In [9]: %timeit [fast_int(x) for x in not_numbers]
-    10000 loops, best of 3: 30 µs per loop
+    In [9]: %timeit try_int(not_numbers, map=list)
+    7.85 µs ± 142 ns per loop (mean ± std. dev. of 7 runs, 100000 loops each)
 
 During development of `natsort`_, I wanted to ensure that using it did not
 get in the way of a user's program by introducing a performance penalty to
