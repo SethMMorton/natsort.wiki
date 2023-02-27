@@ -1,5 +1,5 @@
 If you want more detailed examples than given on this page, please see
-https://github.com/SethMMorton/natsort/tree/master/tests.
+https://github.com/SethMMorton/natsort/tree/main/tests.
 
 .. contents::
     :local:
