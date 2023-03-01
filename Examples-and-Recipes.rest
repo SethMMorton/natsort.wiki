@@ -227,6 +227,46 @@ sort key so that:
     >>> natsorted(b, key=attrgetter('bar'))
     [Foo('num2'), Foo('num3'), Foo('num5')]
 
+Sorting Strings Containing Hex
+++++++++++++++++++++++++++++++
+
+This example demonstrates a general strategy for handling custom numeric data,
+which is to use a regular expression to transform that into standard decimal
+notation in a key function and then sort that.
+
+.. code-block:: pycon
+
+   >>> import re
+   >>>
+   >>> import natsort
+   
+   >>> # Regex to identify hex numbers in a string
+   >>> # This can be customized to fit your specific needs
+   >>> hex_finder = re.compile(
+   ...     r"""
+   ...         (?<!\w)           # The number cannot be preceded by an alphanumeric character
+   ...         (                 # Begin the capturing group
+   ...             0[xX]         # Must start with a 0x
+   ...             [0-9a-fA-F]+  # The hex number itself
+   ...         )                 # End the capturing group
+   ...         (?!\w)            # The number cannot be followed by an alphanumeric character
+   ...     """
+   ...     flags=re.VERBOSE
+   ... )
+   >>> 
+   >>> def hex_normalizer(matchobj):
+   ...     """Convert a hex number into a decimal number"""
+   ...     return str(int(matchobj.group(1), base=16))
+   >>> 
+   >>> def hex_key(x):
+   ...     return hex_finder.sub(hex_normalizer, x)
+   >>> 
+   >>> data = ['0xca', 'BABE', "104"]
+   >>> natsort.natsorted(data)
+   ['0xca', '104', 'BABE']
+   >>> natsort.natsorted(data, key=hex_key)
+   ['104', '0xca', 'BABE']
+
 Accounting for Units When Sorting
 +++++++++++++++++++++++++++++++++
 
