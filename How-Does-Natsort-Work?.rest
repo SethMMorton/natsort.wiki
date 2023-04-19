@@ -238,7 +238,7 @@ That's as fast as we can get, right? In pure Python, probably. At least, it's
 close. But because I am crazy and a glutton for punishment, I decided to see
 if I could get any faster writing a C extension. It's called
 `fastnumbers`_ and contains a C implementation of the above coercion functions
-called `try_int`_ that can iterate over the entire list in C code.
+called `try_int()`_ that can iterate over the entire list in C code.
 How does it fair? Pretty well.
 
 .. code-block:: pycon
@@ -257,9 +257,7 @@ in the eye and say I considered every option in ensuring `natsort`_ is as
 efficient as possible. This is why if `fastnumbers`_ is installed it will be
 used for this step, and otherwise the hybrid method will be used.
 
-.. note::
-
-    Modifying the hybrid coercion function for floats is straightforward.
+**NOTE:** Modifying the hybrid coercion function for floats is straightforward.
 
     .. code-block:: pycon
 
@@ -347,8 +345,7 @@ can see why this happens:
 
 This isn't very convenient... how do we solve it? We can split the path
 across the path separators and then sort. A convenient way do to this is
-with the :data:`Path.parts <pathlib.PurePath.parts>` property from
-:mod:`pathlib`:
+with the `Path.parts`_ property from `pathlib`_:
 
 .. code-block:: pycon
 
@@ -358,8 +355,7 @@ with the :data:`Path.parts <pathlib.PurePath.parts>` property from
 
 Almost! It seems like there is some funny business going on in the final
 filename component as well. We can solve that nicely and quickly with
-:data:`Path.suffixes <pathlib.PurePath.suffixes>` and :data:`Path.stem
-<pathlib.PurePath.stem>`.
+`Path.suffixes`_ and `Path.stem`_.
 
 .. code-block:: pycon
 
@@ -402,12 +398,10 @@ is done, we can see how comparisons can be done in the expected manner.
     >>> a > b
     True
 
-.. note::
-
-    The actual :meth:`decompose_path_into_components`-equivalent function in
-    `natsort`_ actually has a few more heuristics than shown here so that
-    it is not over-zealous in what it defines as a path suffix, but this has
-    been omitted in this how-to for clarity.
+**NOTE:** The actual ``decompose_path_into_components()``-equivalent function in
+`natsort`_ actually has a few more heuristics than shown here so that
+it is not over-zealous in what it defines as a path suffix, but this has
+been omitted in this how-to for clarity.
 
 Comparing Different Types
 +++++++++++++++++++++++++
@@ -1148,6 +1142,10 @@ what the rest of the world assumes.
 .. _str.casefold(): https://docs.python.org/3/library/stdtypes.html#str.casefold
 .. _str.lowercase(): https://docs.python.org/3/library/stdtypes.html#str.lowercase
 .. _str.swapcase(): https://docs.python.org/3/library/stdtypes.html#str.swapcase
+.. _pathlib: https://docs.python.org/3/library/pathlib.html
+.. _Path.suffixes: https://docs.python.org/3/library/pathlib.html#pathlib.PurePath.suffixes
+.. _Path.parts: https://docs.python.org/3/library/pathlib.html#pathlib.PurePath.parts
+.. _Path.stem: https://docs.python.org/3/library/pathlib.html#pathlib.PurePath.stem
 .. _try_int(): https://fastnumbers.readthedocs.io/en/stable/api.html#fastnumbers.try_int
 .. _ValueError: https://docs.python.org/3/library/exceptions.html#ValueError
 .. _TypeError: https://docs.python.org/3/library/exceptions.html#TypeError
