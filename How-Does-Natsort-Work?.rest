@@ -238,7 +238,7 @@ That's as fast as we can get, right? In pure Python, probably. At least, it's
 close. But because I am crazy and a glutton for punishment, I decided to see
 if I could get any faster writing a C extension. It's called
 `fastnumbers`_ and contains a C implementation of the above coercion functions
-called :func:`try_int` that can iterate over the entire list in C code.
+called `try_int`_ that can iterate over the entire list in C code.
 How does it fair? Pretty well.
 
 .. code-block:: pycon
@@ -302,7 +302,7 @@ Special Cases Everywhere!
 .. contents::
     :local:
 
-.. image:: https://github.com/SethMMorton/natsort/blob/master/docs/special_cases_everywhere.jpg
+.. image:: special_cases_everywhere.jpg
 
 If what I described in `TL;DR 1`_ were
 all that `natsort`_ needed to
@@ -417,7 +417,7 @@ On Python 2 (i.e. legacy Python), this mostly didnt't matter *too*
 much since it uses an arbitrary heuristic to allow traditionally un-comparable
 types to be compared (such as comparing ``'a'`` to ``1``). However, on Python 3
 (i.e. Python) it simply won't let you perform such nonsense, raising a
-:exc:`TypeError` instead.
+`TypeError`_ instead.
 
 You can imagine that a module that breaks strings into tuples of numbers and
 strings is walking a dangerous line if it does not have special handling for
@@ -465,7 +465,7 @@ Let's break these down.
 
 As you might expect, the solution to the first issue is to wrap the
 ``re.split`` call in a ``try: except:`` block and handle the number specially
-if a :exc:`TypeError` is raised. The second and third cases *could* be handled
+if a `TypeError`_ is raised. The second and third cases *could* be handled
 in a "special case" manner, meaning only respond and do something different
 if these problems are detected. But a less error-prone method is to ensure
 that the data is correct-by-construction, and this can be done by ensuring
@@ -479,14 +479,12 @@ Let's take a look at how this works out.
 
 .. code-block:: pycon
 
-    >>> `from ort `sep()_`inserter
-()i`st(sep_inserter(iter(['apples']), ''))
+    >>> from natsort import sep_inserter
+    >>> list(sep_inserter(iter(['apples']), ''))
     ['apples']
-    `>>>
-ist(sep_i()n`serter(iter([12, ' apples']), ''))
+    >>> list(sep_inserter(iter([12, ' apples']), ''))
     ['', 12, ' apples']
-    `>>>
-ist(sep_i()n`serter(iter(['version', 5, -3]), ''))
+    >>> list(sep_inserter(iter(['version', 5, -3]), ''))
     ['version', 5, '', -3]
     >>>
     >>> from natsort import natsort_keygen, ns
@@ -541,14 +539,14 @@ The implication of all this for us is that if there is an **NaN** in the
 data-set we are trying to sort, the data-set will end up being sorted in
 two separate yet individually sorted sequences - the one *before* the **NaN**,
 and the one *after*. This is because the ``<`` operation that is used
-to sort always returns :const:`False` with **NaN**.
+to sort always returns `False` with **NaN**.
 
 Because `natsort`_ aims to sort sequences in a way that does not surprise
 the user, keeping this behavior is not acceptable (I don't require my users
 to know how **NaN** will behave in a sorting algorithm). The simplest way to
 satisfy the "least astonishment" principle is to substitute **NaN** with
 some other value. But what value is *least* astonishing? I chose to replace
-**NaN** with :math:`-\infty` so that these poorly behaved elements always
+**NaN** with negative infinity so that these poorly behaved elements always
 end up at the front where the users will most likely be alerted to their
 presence.
 
@@ -702,7 +700,7 @@ should appear together
 Some believe that both should be true ☹. Some people don't care at all [#f3]_.
 
 Solving the first case (I call it *LOWERCASEFIRST*) is actually pretty
-easy... just call the :meth:`str.swapcase` method on the input.
+easy... just call the `str.swapcase()`_ method on the input.
 
 .. code-block:: pycon
 
@@ -710,7 +708,7 @@ easy... just call the :meth:`str.swapcase` method on the input.
     ['apple', 'banana', 'corn', 'Apple', 'Banana', 'Corn']
 
 The last (i call it *IGNORECASE*) is pretty easy.
-Simply call :meth:`str.casefold` on the input (it's like :meth:`std.lowercase`
+Simply call `str.casefold()`_ on the input (it's like `str.lowercase()`_
 but does a better job on non-latin character sets).
 
 .. code-block:: pycon
@@ -799,12 +797,12 @@ representation, sorting Unicode often gives unexpected results (like seeing
 
 The original approach that `natsort`_ took with respect to non-ASCII
 Unicode characters was to say "just use
-the `locale`_ or :mod:`PyICU` library" and then cross it's fingers
+the `locale`_ or `PyICU`_ library" and then cross it's fingers
 and hope those libraries take care of it. As you will find in the following
 sections, that comes with its own baggage, and turned out to not always work
 anyway (see https://stackoverflow.com/q/45734562/1399279). A more robust
 approach is to handle the Unicode out-of-the-box without invoking a
-heavy-handed library like `locale`_ or :mod:`PyICU`.
+heavy-handed library like `locale`_ or `PyICU`_.
 To do this, we must use *normalization*.
 
 To fully understand Unicode normalization,
@@ -862,7 +860,7 @@ cross-python-version manner is not as straightforward as one might hope.
 
 First, how to use `locale`_ to compare strings? It's actually
 pretty straightforward. Simply run the input through the `locale`_
-transformation function `locale.strxfrm`_.
+transformation function `locale.strxfrm()`_.
 
 .. code-block:: pycon
 
@@ -883,7 +881,7 @@ transformation function `locale.strxfrm`_.
 
 It turns out that locale-aware sorting groups numbers in the same
 way as turning on *GROUPLETTERS* and *LOWERCASEFIRST*.
-The trick is that you have to apply `locale.strxfrm`_ only to non-numeric
+The trick is that you have to apply `locale.strxfrm()`_ only to non-numeric
 characters; otherwise, numbers won't be parsed properly. Therefore, it must
 be applied as part of the ``coerce_to_int()`` / ``coerce_to_float()``
 functions in a manner similar to ``groupletters()``.
@@ -971,7 +969,7 @@ How do I define doesn't work as expected?
     >>> sorted(a, key=locale.strxfrm) if is_osx else sorted(a)
     ['Apple', 'Banana', 'apple', 'banana']
 
-IT'S SORTING AS IF `locale.stfxfrm()`_ WAS NEVER USED!! (and it's worse
+IT'S SORTING AS IF `locale.strxfrm()`_ WAS NEVER USED!! (and it's worse
 once non-ASCII characters get thrown into the mix.) I'm really not
 sure why this is considered OK for the OSX/BSD maintainers to not fix,
 but it's more than frustrating for poor developers who have been dragged
@@ -994,7 +992,7 @@ So, how to deal with this situation? There are two ways to do so.
     turn on *LOWERCASEFIRST* and *GROUPLETTERS*.
 #.  Use an alternate library if installed. `ICU <http://site.icu-project.org/>`_
     is a great and powerful library that has a pretty decent Python port
-    called (you guessed it) `PyICU <https://pypi.org/project/PyICU/>`_.
+    called (you guessed it) `PyICU`_.
     If a user has this library installed on their computer, `natsort`_
     chooses to use that instead of :moocale`+_ With a little bit of
     planning, one can write a set of wrapper functions that call
@@ -1147,9 +1145,15 @@ what the rest of the world assumes.
 .. _locale.strxfrm(): https://docs.python.org/3/library/locale.html#locale.strxfrm
 .. _locale.atof(): https://docs.python.org/3/library/locale.html#locale.atof
 .. _locale.atoi(): https://docs.python.org/3/library/locale.html#locale.atoi
+.. _str.casefold(): https://docs.python.org/3/library/stdtypes.html#str.casefold
+.. _str.lowercase(): https://docs.python.org/3/library/stdtypes.html#str.lowercase
+.. _str.swapcase(): https://docs.python.org/3/library/stdtypes.html#str.swapcase
+.. _try_int(): https://fastnumbers.readthedocs.io/en/stable/api.html#fastnumbers.try_int
 .. _ValueError: https://docs.python.org/3/library/exceptions.html#ValueError
+.. _TypeError: https://docs.python.org/3/library/exceptions.html#TypeError
 .. _bytes: https://docs.python.org/3/library/stdtypes.html#bytes
 .. _fastnumbers: https://github.com/SethMMorton/fastnumbers
+.. _PyICU: https://pypi.org/project/PyICU/
 .. _as part of my testing: https://github.com/SethMMorton/natsort/blob/main/test_natsort/slow_splitters.py
 .. _this one for coercion: https://stackoverflow.com/questions/736043/checking-if-a-string-can-be-converted-to-float-in-python
 .. _this one for checking: https://stackoverflow.com/questions/354038/how-do-i-check-if-a-string-is-a-number-float
