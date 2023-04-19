@@ -646,7 +646,7 @@ Python's StdLib there can't be too many dragons, right?
 These can be summed up as follows:
 
 #. `locale`_ is a thin wrapper over your operating system's *locale*
-   library, so if *that* is broken (like it is on BSD and OSX) then
+   library, so if *that* is broken (like it is on OSX) then
    `locale`_ is broken in Python.
 #. Because of a bug in legacy Python (i.e. Python 2), there was no uniform
    way to use the `locale`_ sorting functionality between legacy Python
@@ -949,8 +949,8 @@ Handling Broken Locale On OSX
 
 But what if the underlying *locale* implementation that `locale`_
 relies upon is simply broken? It turns out that the *locale* library on
-OSX (and other BSD systems) is broken (and for some reason has never been
-fixed?), and so `locale`_ does not work as expected.
+OSX (and *possibly* some other BSD systems) is broken (and for some reason
+has never been fixed?), and so `locale`_ does not work as expected.
 
 How do I define doesn't work as expected?
 
@@ -965,7 +965,7 @@ How do I define doesn't work as expected?
 
 IT'S SORTING AS IF `locale.strxfrm()`_ WAS NEVER USED!! (and it's worse
 once non-ASCII characters get thrown into the mix.) I'm really not
-sure why this is considered OK for the OSX/BSD maintainers to not fix,
+sure why this is considered OK for the OSX maintainers to not fix,
 but it's more than frustrating for poor developers who have been dragged
 into the *locale* game kicking and screaming. *<deep breath>*.
 
@@ -988,7 +988,7 @@ So, how to deal with this situation? There are two ways to do so.
     is a great and powerful library that has a pretty decent Python port
     called (you guessed it) `PyICU`_.
     If a user has this library installed on their computer, `natsort`_
-    chooses to use that instead of :moocale`+_ With a little bit of
+    chooses to use that instead of `locale`_ With a little bit of
     planning, one can write a set of wrapper functions that call
     the correct library under the hood such that the business logic never
     has to know what library is being used (see `natsort.compat.locale.py`_).
