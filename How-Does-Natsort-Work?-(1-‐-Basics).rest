@@ -294,6 +294,8 @@ I have written the above for clarity and not performance.
 This pretty much matches `most natural sort solutions for python on Stack Overflow`_
 (except the above includes customization of the definition of a number).
 
+Continue to the `second how-it-works page`_ to finish the story!
+
 .. _natsort: https://natsort.readthedocs.io/en/stable/index.html
 .. _ASCII table: https://www.asciitable.com/
 .. _getting sorting right is surprisingly hard: http://www.compciv.org/guides/python/fundamentals/sorting-collections-with-sorted/
@@ -346,3 +348,4 @@ This pretty much matches `most natural sort solutions for python on Stack Overfl
 .. _Check out this issue for a real-world example: https://github.com/SethMMorton/natsort/issues/140
 .. _TL;DR 1: https://github.com/SethMMorton/natsort/wiki/How-Does-Natsort-Work%3F-(1-‐-Basics)#tl-dr-1-the-simple-no-special-cases-algorithm
 .. _TL;DR 2: https://github.com/SethMMorton/natsort/wiki/How-Does-Natsort-Work%3F-(2-‐-Advanced)#tl-dr-2-handling-crappy-real-world-input
+.. _second how-it-works page: https://github.com/SethMMorton/natsort/wiki/How-Does-Natsort-Work%3F-(2-%E2%80%90-Advanced)
