@@ -1,6 +1,8 @@
 .. contents::
     :local:
 
+This page is a continuation of `the page describing the basics of natsort <https://github.com/SethMMorton/natsort/wiki/How-Does-Natsort-Work%3F-(1-%E2%80%90-Basics)>`_. It is assumed you have read that page first.
+
 Special Cases Everywhere!
 -------------------------
 
