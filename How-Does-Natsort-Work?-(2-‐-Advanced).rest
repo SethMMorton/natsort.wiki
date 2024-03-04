@@ -881,5 +881,5 @@ what the rest of the world assumes.
 .. _testing strategy: https://docs.pytest.org/en/latest/
 .. _check out some official Unicode documentation: https://unicode.org/reports/tr15/
 .. _Check out this issue for a real-world example: https://github.com/SethMMorton/natsort/issues/140
-.. _TL;DR 1: https://github.com/SethMMorton/natsort/wiki/How-Does-Natsort-Work%3F#tl-dr-1-the-simple-no-special-cases-algorithm
-.. _TL;DR 2: https://github.com/SethMMorton/natsort/wiki/How-Does-Natsort-Work%3F#tl-dr-2-handling-crappy-real-world-input
+.. _TL;DR 1: https://github.com/SethMMorton/natsort/wiki/How-Does-Natsort-Work%3F-(1-‐-Basics)#tl-dr-1-the-simple-no-special-cases-algorithm
+.. _TL;DR 2: https://github.com/SethMMorton/natsort/wiki/How-Does-Natsort-Work%3F-(2-‐-Advanced)#tl-dr-2-handling-crappy-real-world-input
