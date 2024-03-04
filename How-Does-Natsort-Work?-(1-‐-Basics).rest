@@ -294,28 +294,6 @@ I have written the above for clarity and not performance.
 This pretty much matches `most natural sort solutions for python on Stack Overflow`_
 (except the above includes customization of the definition of a number).
 
-.. rubric:: Footnotes
-
-.. [#f1]
-    *"But if you hadn't removed the leading empty string from re.split this
-    wouldn't have happened!!"* I can hear you saying. Well, that's true. I don't
-    have a *great* reason for having done that except that in an earlier
-    non-optimal incarnation of the algorithm I needed to it, and it kind of
-    stuck, and it made other parts of the code easier if the assumption that
-    there were no empty strings was valid.
-.. [#f2]
-    I'm not going to show how this is implemented in this document,
-    but if you are interested you can look at the code to
-    ``sep_inserter()`` in `util.py`_.
-.. [#f3]
-    Handling each of these is straightforward, but coupled with the rapidly
-    fracturing execution paths presented in `TL;DR 2`_ one can
-    imagine this will get out of hand quickly. If you take a look at
-    `natsort.py`_ and `util.py`_ you can observe that to avoid this I take
-    a more functional approach to constructing the `natsort`_ algorithm
-    as opposed to the procedural approach illustrated in
-    `TL;DR 1`_ and `TL;DR 2`_.
-
 .. _natsort: https://natsort.readthedocs.io/en/stable/index.html
 .. _ASCII table: https://www.asciitable.com/
 .. _getting sorting right is surprisingly hard: http://www.compciv.org/guides/python/fundamentals/sorting-collections-with-sorted/
