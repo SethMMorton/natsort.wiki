@@ -441,7 +441,7 @@ argument to specify the columns to send to the `key`.)
 
 To sort an index it is recommended to use a different method:
 
-.. code-block: python
+.. code-block:: python
 
     import pandas as pd
     from natsort import natsorted
