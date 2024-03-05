@@ -436,6 +436,9 @@ to the sorting methods and sort:
     # 2    10 ft 2 in
     # dtype: object
 
+(If you have a `DataFrame` instead of a `Series` you'll need to use the `by` keyword
+argument to specify the columns to send to the `key`.)
+
 Similarly, if you need to sort the index there is `sort_index()`_ of a DataFrame.
 
 If you are on an older version of Pandas, check out please check out
