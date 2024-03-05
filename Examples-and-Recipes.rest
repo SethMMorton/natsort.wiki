@@ -475,6 +475,14 @@ Here are a couple of other methods that return equivalent results:
     # 96hr   a12  b1
     # 128hr   a1  b1
 
+    df.loc[natsorted(df.index)]
+    #         a   b
+    # 0hr     a5  b1
+    # 48hr    a2  b2
+    # 72hr   a10  b2
+    # 96hr   a12  b1
+    # 128hr   a1  b1
+
     sort_order_list = index_natsorted(index_natsorted(df.index))
     df.sort_index(key=lambda x: sort_order_list)
     #         a   b
