@@ -463,6 +463,31 @@ To sort an index it is recommended to use a different method:
 We use this method because the output of `natsort_keygen()`_ is not intepreted
 properly by the `sort_index()`_ method of a DataFrame (see https://github.com/SethMMorton/natsort/issues/172).
 
+Here are a couple of other methods that return equivalent results:
+
+
+
+Alternatively, if you need to use `sort_index()`_ you need to pre-generate a sorting order list:
+
+.. code-block:: python
+
+    df.iloc[index_natsorted(df.index)]
+    #         a   b
+    # 0hr     a5  b1
+    # 48hr    a2  b2
+    # 72hr   a10  b2
+    # 96hr   a12  b1
+    # 128hr   a1  b1
+
+    sort_order_list = index_natsorted(index_natsorted(df.index))
+    df.sort_index(key=lambda x: sort_order_list)
+    #         a   b
+    # 0hr     a5  b1
+    # 48hr    a2  b2
+    # 72hr   a10  b2
+    # 96hr   a12  b1
+    # 128hr   a1  b1
+
 Check out `this answer on StackOverflow <https://stackoverflow.com/a/29582718/1399279>`_
 for a longer discussion on this.
 
