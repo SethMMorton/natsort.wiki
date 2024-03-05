@@ -460,7 +460,7 @@ To sort an index it is recommended to use a different method:
     # 96hr   a12  b1
     # 128hr   a1  b1
 
-We use this method because the output of `natsort_keygen()` is not intepreted
+We use this method because the output of `natsort_keygen()`_ is not intepreted
 properly by the `sort_index()`_ method of a DataFrame.
 
 Check out `this answer on StackOverflow <https://stackoverflow.com/a/29582718/1399279>`_
