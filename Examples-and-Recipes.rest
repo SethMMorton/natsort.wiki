@@ -439,11 +439,32 @@ to the sorting methods and sort:
 (If you have a `DataFrame` instead of a `Series` you'll need to use the `by` keyword
 argument to specify the columns to send to the `key`.)
 
-Similarly, if you need to sort the index there is `sort_index()`_ of a DataFrame.
+To sort an index it is recommended to use a different method:
 
-If you are on an older version of Pandas, check out please check out
-`this answer on StackOverflow <https://stackoverflow.com/a/29582718/1399279>`_
-for ways to do this without the ``key`` argument to ``sort_values``.
+.. code-block: python
+
+    import pandas as pd
+    from natsort import natsorted
+    df = pd.DataFrame(
+        {
+            'a': ['a5', 'a1', 'a10', 'a2', 'a12'],
+            'b': ['b1', 'b1', 'b2', 'b2', 'b1']
+        },
+        index=['0hr', '128hr', '72hr', '48hr', '96hr'],
+    )
+    df.reindex(index=natsorted(df.index))
+    #         a   b
+    # 0hr     a5  b1
+    # 48hr    a2  b2
+    # 72hr   a10  b2
+    # 96hr   a12  b1
+    # 128hr   a1  b1
+
+We use this method because the output of `natsort_keygen()` is not intepreted
+properly by the `sort_index()`_ method of a DataFrame.
+
+Check out `this answer on StackOverflow <https://stackoverflow.com/a/29582718/1399279>`_
+for a longer discussion on this.
 
 .. _natsort: https://natsort.readthedocs.io/en/stable/index.html
 .. _natsorted(): https://natsort.readthedocs.io/en/stable/api.html#natsort.natsorted
