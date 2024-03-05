@@ -465,10 +465,6 @@ properly by the `sort_index()`_ method of a DataFrame (see https://github.com/Se
 
 Here are a couple of other methods that return equivalent results:
 
-
-
-Alternatively, if you need to use `sort_index()`_ you need to pre-generate a sorting order list:
-
 .. code-block:: python
 
     df.iloc[index_natsorted(df.index)]
