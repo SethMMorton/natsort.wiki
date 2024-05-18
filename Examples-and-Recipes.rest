@@ -423,7 +423,7 @@ Starting from Pandas version 1.1.0, the
 `sorting methods accept a "key" argument`_, so you can simply pass `natsort_keygen()`_
 to the sorting methods and sort:
 
-.. code-block:: python
+.. code-block::
 
     import pandas as pd
     from natsort import natsort_keygen
