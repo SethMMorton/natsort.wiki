@@ -441,7 +441,7 @@ argument to specify the columns to send to the `key`.)
 
 To sort an index it is recommended to use a different method:
 
-.. code-block:: python
+.. code-block::
 
     import pandas as pd
     from natsort import natsorted
@@ -465,7 +465,7 @@ properly by the `sort_index()`_ method of a DataFrame (see https://github.com/Se
 
 Here are a couple of other methods that return equivalent results:
 
-.. code-block:: python
+.. code-block::
 
     df.loc[natsorted(df.index)]
     #         a   b
