@@ -10,7 +10,7 @@ Usage
 
     usage: natsort [-h] [--version] [-p] [-f LOW HIGH] [-F LOW HIGH] [-e EXCLUDE]
                    [-r] [-t {digit,int,float,version,ver}] [--nosign] [--noexp]
-                   [--locale]
+                   [--locale] [--zero-terminated]
                    [entries [entries ...]]
 
     Performs a natural sort on entries given on the command-line.
@@ -60,7 +60,9 @@ Usage
                             10000. This only effects the --number-type=float.
       -l, --locale          Causes natsort to use locale-aware sorting. You will
                             get the best results if you install PyICU.
-
+      -z, --zero-terminated
+                            When reading from stdin, split entries on nulls (\0)
+                            instead of newlines.
 Description
 -----------
 
@@ -148,6 +150,12 @@ If you are sorting paths with OS-generated filenames, you may require the
     ./folder (1)/file.txt
     ./folder (2)/file.txt
     ./folder (10)/file.txt
+
+For robust handling of whitespaces and newlines, use `--zero-terminated`:
+
+.. code-block:: console
+
+    $ find . -name '*.py' -print0 | natsort --zero-terminated
 
 .. _natsort: https://natsort.readthedocs.io/en/stable/index.html
 .. _natsorted(): https://natsort.readthedocs.io/en/stable/api.html#natsort.natsorted
